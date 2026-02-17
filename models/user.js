@@ -6,6 +6,11 @@ name:String,
 age:Number,
 email: String,
 password: String,
+profilepic:{
+    type:String,
+    default:"default.png"
+},
+
 posts:[
     {
         type: mongoose.Schema.Types.ObjectId,

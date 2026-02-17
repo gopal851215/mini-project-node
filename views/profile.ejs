@@ -9,16 +9,30 @@
 <body class="bg-[#0f172a] text-gray-200 min-h-screen">
 
     <!-- Navbar -->
-    <div class="flex justify-between items-center p-6">
+    <!-- Navbar -->
+<div class="flex justify-between items-center p-6">
+    <div class="flex items-center gap-4">
+        <!-- Profile Image -->
+    <div class="w-10 h-10 rounded-md overflow-hidden">
+        <img 
+            src="/images/uploads/<%= user.profilepic %>" 
+            alt="" 
+            class="w-full h-full object-cover "
+        />
+    </div>
+
+
+        <!-- Welcome Text -->
         <h2 class="text-xl font-semibold text-gray-300">
             Welcome, <%= user.username %>
         </h2>
-
-        <a href="/logout" 
-           class="bg-red-500 hover:bg-red-600 px-5 py-2 rounded-lg text-sm font-semibold transition">
-            Logout
-        </a>
     </div>
+
+    <a href="/logout" 
+       class="bg-red-500 hover:bg-red-600 px-5 py-2 rounded-lg text-sm font-semibold transition">
+        Logout
+    </a>
+</div>
 
     <div class="max-w-3xl mx-auto mt-6 px-4">
 
