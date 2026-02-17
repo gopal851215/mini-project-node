@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-indigo-600 text-white px-8 py-4 flex justify-between items-center shadow-lg">
+    <h1 class="text-2xl font-bold">My Dashboard</h1>
+    <div class="space-x-4">
+        <span class="font-medium">Welcome, <%= user ? user.username : "User" %></span>
+        <a href="/logout" class="bg-white text-indigo-600 px-4 py-1 rounded-lg font-semibold hover:bg-gray-200 transition">Logout</a>
+    </div>
+</nav>
+
+<div class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md min-h-screen p-6">
+        <ul class="space-y-4">
+            <li>
+                <a href="/dashboard" class="block px-4 py-2 rounded-lg bg-indigo-100 text-indigo-700 font-semibold">
+                    Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="/profile" class="block px-4 py-2 rounded-lg hover:bg-gray-200 transition">
+                    Profile
+                </a>
+            </li>
+            <li>
+                <a href="/posts" class="block px-4 py-2 rounded-lg hover:bg-gray-200 transition">
+                    My Posts
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+
+        <!-- Write Post Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">✍️ Create New Post</h2>
+
+            <form action="/create-post" method="POST" class="space-y-5">
+
+                <div>
+                    <label class="block text-gray-700 font-medium">Post Title</label>
+                    <input type="text" name="title" required
+                        class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium">Content</label>
+                    <textarea name="content" rows="5" required
+                        class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-md">
+                    Publish Post
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Recent Posts -->
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">📚 Recent Posts</h2>
+
+            <% if (posts && posts.length > 0) { %>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <% posts.forEach(post => { %>
+                        <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                            <h3 class="text-xl font-bold text-indigo-600 mb-2">
+                                <%= post.title %>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                <%= post.content %>
+                            </p>
+                            <p class="text-sm text-gray-400">
+                                Posted on <%= post.createdAt ? post.createdAt.toDateString() : "" %>
+                            </p>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="text-gray-500">No posts yet. Start writing!</p>
+            <% } %>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

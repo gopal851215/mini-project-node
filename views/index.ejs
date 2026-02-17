@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md">
+
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            Register 
+        </h2>
+
+        <form action="/register" method="POST" class="space-y-5">
+
+            <div>
+                <label class="block text-gray-700 font-medium">Username</label>
+                <input 
+                    type="text" 
+                    name="username" 
+                    required
+                    class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none transition"
+                    placeholder="Enter username">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium">Full Name</label>
+                <input 
+                    type="text" 
+                    name="name" 
+                    required
+                    class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none transition"
+                    placeholder="Enter full name">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium">Age</label>
+                <input 
+                    type="number" 
+                    name="age" 
+                    required
+                    class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none transition"
+                    placeholder="Enter age">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium">Email</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    required
+                    class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none transition"
+                    placeholder="Enter email">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium">Password</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    required
+                    class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 focus:outline-none transition"
+                    placeholder="Enter password">
+            </div>
+
+            <button 
+                type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md hover:shadow-lg">
+                register
+            </button>
+
+        </form>
+
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Already have an account? 
+            <a href="/login" class="text-indigo-600 font-semibold hover:underline">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
